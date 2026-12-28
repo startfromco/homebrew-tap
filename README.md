@@ -20,7 +20,7 @@ brew install startfromco/tap/<name>
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| _none yet_ | | |
+| `backstage` | Cask | [Backstage](https://github.com/startfromco/backstage) (formerly `dark-matter`): manage Agent Skills and MCP servers from one central console |
 
 ## Adding a package
 
