@@ -1,47 +1,120 @@
 # Start From Homebrew Tap
 
-Homebrew formulae and casks for [Start From](https://github.com/startfromco) open source tooling.
+Homebrew casks for the Mac apps made by [Start From](https://github.com/startfromco).
 
-## Install
+- [Neuron](#neuron): a local-first Markdown notes app
+- [Backstage](#backstage): one place to manage Agent Skills and MCP servers
+
+You need [Homebrew](https://brew.sh). There is no need to run `brew tap` first. Use the full names shown below: Homebrew 6 and later then trusts just that one app, not everything in this tap.
+
+These apps are not signed or notarised by Apple, so macOS would normally refuse to open them. Each cask removes the quarantine mark macOS puts on downloads, so that the app opens.
+
+## Neuron
+
+[Neuron](https://github.com/startfromco/neuron) is a local-first Markdown notes app. Your notes stay in a plain folder of Markdown files, called a Notebook, that you and your AI agents can both read and write.
+
+**Requirements:** a Mac with Apple silicon and macOS 13 Ventura or later.
+
+**Release notes:** <https://github.com/startfromco/neuron/releases>
+
+`neuron@pre` is the newest version, Pre-releases included: for trying what the next Release will hold.
+
+### Install
 
 ```sh
-brew tap startfromco/tap
-brew install <formula>        # CLI tools
-brew install --cask <cask>    # macOS apps
+brew install --cask startfromco/tap/neuron@pre
 ```
 
-Or in one step, without tapping first:
+### Update
 
 ```sh
-brew install startfromco/tap/<name>
+brew upgrade --cask startfromco/tap/neuron@pre
 ```
 
-## Available
+### Uninstall
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| `backstage` | Cask | [Backstage](https://github.com/startfromco/backstage) (formerly `dark-matter`): manage Agent Skills and MCP servers from one central console |
+Remove the app and keep its app data (your list of Notebooks, open Tabs and search index), ready for the next install:
 
-## Adding a package
+```sh
+brew uninstall --cask startfromco/tap/neuron@pre
+```
+
+Remove the app and its app data:
+
+```sh
+brew uninstall --zap --cask startfromco/tap/neuron@pre
+```
+
+Neither command ever touches your Notebooks: they are your own folders, and stay where they are.
+
+## Backstage
+
+[Backstage](https://github.com/startfromco/darkmatter) (formerly Dark Matter) is one place to manage every Agent Skill and MCP server on your Mac, and to choose which ones each project's coding agents load. Early versions still carry the name Dark Matter once installed.
+
+**Requirements:** a Mac with Apple silicon or an Intel processor, and macOS 13 Ventura or later.
+
+**Release notes:** <https://github.com/startfromco/darkmatter/releases>
+
+### Install
+
+```sh
+brew install --cask startfromco/tap/backstage
+```
+
+### Update
+
+```sh
+brew upgrade --cask startfromco/tap/backstage
+```
+
+### Uninstall
+
+Remove the app and keep its app data:
+
+```sh
+brew uninstall --cask startfromco/tap/backstage
+```
+
+Remove the app and its app data:
+
+```sh
+brew uninstall --zap --cask startfromco/tap/backstage
+```
+
+Neither command touches your Library of Skills and MCP servers, which is in `~/.backstage` (`~/.dark-matter` in early versions).
+
+## For maintainers
+
+### Adding a package
 
 1. Copy `templates/formula.rb.template` to `Formula/<name>.rb` (or `templates/cask.rb.template` to `Casks/<name>.rb`).
-2. Fill in the URL, `sha256`, and test block.
-3. Check it locally:
+2. Fill in the URL and `sha256`, and for a formula its test block.
+3. Commit it on a branch, then check it through a temporary tap of this checkout:
+
    ```sh
-   brew tap startfromco/tap .   # point brew at this checkout
-   brew audit --strict --new startfromco/tap/<name>
-   brew install --build-from-source startfromco/tap/<name>
-   brew test startfromco/tap/<name>
+   brew tap startfromco/local "$PWD"
+   brew trust startfromco/local
+   brew style startfromco/local/<name>
+   brew audit --strict startfromco/local/<name>
+   brew install startfromco/local/<name>
+   brew test startfromco/local/<name>        # formulae only
    ```
-4. Open a PR. CI runs `brew test-bot`.
 
-## Releasing a new version
+   Afterwards, clean up:
 
-```sh
-brew bump-formula-pr --url=<new tarball url> startfromco/tap/<name>
-# casks:
-brew bump-cask-pr --version <x.y.z> startfromco/tap/<name>
-```
+   ```sh
+   brew uninstall startfromco/local/<name>
+   brew untrust startfromco/local
+   brew untap startfromco/local
+   ```
+
+4. Add a section for it to this README.
+5. Open a PR. CI runs `brew test-bot`.
+
+### Releasing a new version
+
+- **Neuron:** nothing to do here. [Neuron's own release workflow](https://github.com/startfromco/neuron) writes the version and checksum into its casks, so do not edit those two lines by hand.
+- **Backstage:** once its GitHub Release is published (not a draft), run `scripts/update-cask.sh <version>`, then commit the change to `Casks/backstage.rb` and open a PR.
 
 ## License
 
