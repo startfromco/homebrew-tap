@@ -17,18 +17,34 @@ These apps are not signed or notarised by Apple, so macOS would normally refuse 
 
 **Release notes:** <https://github.com/startfromco/neuron/releases>
 
-`neuron@pre` is the newest version, Pre-releases included: for trying what the next Release will hold.
+There are two casks. Install one or the other; they share the same app data.
+
+| Cask | What you get |
+| ---- | ------------ |
+| `neuron` | Releases only: the versions meant for everyone |
+| `neuron@pre` | The newest version, Pre-releases included: for trying what the next Release will hold |
+
+The commands below are for `neuron`. For Pre-releases, write `neuron@pre` in its place.
 
 ### Install
 
 ```sh
-brew install --cask startfromco/tap/neuron@pre
+brew install --cask startfromco/tap/neuron
 ```
 
 ### Update
 
 ```sh
-brew upgrade --cask startfromco/tap/neuron@pre
+brew upgrade --cask startfromco/tap/neuron
+```
+
+### Switch between the two
+
+Uninstall the one you have, without `--zap` so that your app data stays, then install the other:
+
+```sh
+brew uninstall --cask startfromco/tap/neuron
+brew install --cask startfromco/tap/neuron@pre
 ```
 
 ### Uninstall
@@ -36,13 +52,13 @@ brew upgrade --cask startfromco/tap/neuron@pre
 Remove the app and keep its app data (your list of Notebooks, open Tabs and search index), ready for the next install:
 
 ```sh
-brew uninstall --cask startfromco/tap/neuron@pre
+brew uninstall --cask startfromco/tap/neuron
 ```
 
 Remove the app and its app data:
 
 ```sh
-brew uninstall --zap --cask startfromco/tap/neuron@pre
+brew uninstall --zap --cask startfromco/tap/neuron
 ```
 
 Neither command ever touches your Notebooks: they are your own folders, and stay where they are.
